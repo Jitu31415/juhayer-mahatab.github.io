@@ -45,9 +45,4 @@ short wait.
 
 ## To do
 
-- [ ] Add real links to the three projects and the GitHub profile (they are
-      placeholders for now)
-- [ ] Change the browser tab title from "Your Portfolio"
-- [ ] Use one spelling of the name: the page has both "Juhayer" and "Juhyer"
-- [ ] Move `scroll-behavior: smooth` from `body` to `html` in `styles.css`, so
-      the menu links scroll smoothly
+- [ ] Add real links to the three projects (they are placeholders for now)
