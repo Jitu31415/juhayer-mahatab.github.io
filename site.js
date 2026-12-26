@@ -53,7 +53,7 @@ const figures = [
   ["2d-numpy", 1189, 490, "Two dimensions", "The particles spread out evenly. Their mean squared distance grows in a straight line, which is how diffusion behaves."],
   ["3d-numpy", 1089, 547, "Three dimensions", "The same straight line appears in 3D."],
   ["2d-drift", 563, 413, "Adding a current and gravity", "Steps to the left and down are made more likely, so the whole cloud drifts."],
-  ["3d-porosity-and-pull", 1182, 1198, "Blocked points and a downward pull", "Some lattice points are closed and particles are pulled down. The pull makes distance grow along a curve, not a line."],
+  ["porosity", 1300, 600, "Adding solid grains", "Grains block part of the lattice while gravity pulls the water down. With half the space open, water sinks about 60 points in 2,000 steps, against 500 with no grains."],
   ["stream-network", 1189, 989, "Paths that merge", "Water starts evenly along the top. Paths that meet join, and thicker lines carry more water."],
 ];
 const moreFigures = [
