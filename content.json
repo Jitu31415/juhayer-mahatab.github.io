@@ -23,6 +23,12 @@
       "site": "https://jitu31415.github.io/persistence-lens/"
     },
     {
+      "title": "Persistence Lens for Windows",
+      "text": "The same idea for a Windows PC. It checks the pictures and words in the window in front, and closes it when it finds adult content. An early version.",
+      "code": "https://github.com/Jitu31415/persistence-lens-windows",
+      "site": ""
+    },
+    {
       "title": "Content Delivery",
       "text": "A private, self-hosted reading site that collects the channels, newsletters and papers you choose and shows them in date order. Built with FastAPI.",
       "code": "https://github.com/Jitu31415/Content-Delivery",
