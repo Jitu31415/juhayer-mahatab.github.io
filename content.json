@@ -1,0 +1,56 @@
+{
+  "intro": "I'm a student passionate about physics, AI, water systems, and research. Here you’ll find my projects, papers, and things I’ve been building.",
+  "about": "Hello! I'm Juhayer Mahatab, a dedicated student with a keen interest in physics, artificial intelligence, water systems, and research. I enjoy exploring complex problems and developing innovative solutions through my projects and studies.\n\nThis portfolio showcases some of my work and achievements in these fields. Feel free to explore and reach out if you'd like to connect!",
+  "email": "rishijitu546@gmail.com",
+  "posts": [],
+  "projects": [
+    {
+      "title": "Reading Room",
+      "text": "An Android app that brings papers, blogs, newspapers, Substack and YouTube lectures into one quiet place. No account, ads or tracking.",
+      "code": "https://github.com/Jitu31415/reading-room",
+      "site": "https://jitu31415.github.io/reading-room/"
+    },
+    {
+      "title": "SignalLink SOS",
+      "text": "An Android app that broadcasts an SOS over Bluetooth, so rescuers can find people after an earthquake without internet or phone signal. An early prototype, not yet tested on real phones.",
+      "code": "https://github.com/Jitu31415/SOS1",
+      "site": ""
+    },
+    {
+      "title": "Persistence Lens",
+      "text": "An adult content blocker for Android. It checks what is on the screen instead of a list of websites, and everything stays on the phone.",
+      "code": "https://github.com/Jitu31415/persistence-lens",
+      "site": ""
+    },
+    {
+      "title": "Content Delivery",
+      "text": "A private, self-hosted reading site that collects the channels, newsletters and papers you choose and shows them in date order. Built with FastAPI.",
+      "code": "https://github.com/Jitu31415/Content-Delivery",
+      "site": ""
+    },
+    {
+      "title": "This website",
+      "text": "The page you are reading. Plain HTML, CSS and JavaScript, with no build step.",
+      "code": "https://github.com/Jitu31415/juhayer-mahatab.github.io",
+      "site": ""
+    },
+    {
+      "title": "Simulating Climate Change in Python",
+      "text": "A simple simulation of Earth's climate to better understand the physics of climate change.",
+      "code": "",
+      "site": ""
+    },
+    {
+      "title": "Beer-Lambert law by Monte Carlo",
+      "text": "Finding the Beer-Lambert formula with the Monte Carlo method.",
+      "code": "",
+      "site": ""
+    },
+    {
+      "title": "Space Shooting",
+      "text": "A simple space shooter game made with Python because I was bored.",
+      "code": "",
+      "site": ""
+    }
+  ]
+}

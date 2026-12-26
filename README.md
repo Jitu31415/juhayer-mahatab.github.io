@@ -1,48 +1,64 @@
 # Juhayer Mahatab: portfolio
 
-My personal website: a single page about who I am, what I've built and how to
-reach me. I'm a student interested in physics, AI, water systems and research.
+My personal website: who I am, my research, what I've built, and a blog. I'm a
+student interested in physics, AI, water systems and research.
 
 **Live site:** <https://jitu31415.github.io/juhayer-mahatab.github.io/>
 
 ## What's on the page
 
-- **About:** a short introduction.
-- **Projects:**
-  - Simulating climate change in Python
-  - Finding the Beer-Lambert law with the Monte Carlo method
-  - A space shooter game in Python
-- **Contact:** email and GitHub.
+- **The Jamuna River in 1988 and 2024,** with a slider to compare them
+- **Research:** three videos of how river banks move, and a groundwater
+  simulation with its figures
+- **Projects:** links to my other repos
+- **Blog**
+- **Contact**
 
-## Built with
+## Files
 
-- One HTML page, with no framework and no build step
-- [Tailwind CSS](https://tailwindcss.com), loaded from its CDN
-- A small stylesheet for the fade-in animation and letter spacing
+| File | What it holds |
+| --- | --- |
+| `content.json` | Introduction, about text, email, projects and blog posts |
+| `index.html` | The page and the research text |
+| `site.js` | Shows `content.json`, the figures and the slider |
+| `styles.css` | Colours and layout |
+| `assets/` | Images and videos |
+| `admin/` | The private admin page |
+
+It is plain HTML, CSS and JavaScript, with no framework and no build step.
 
 ## Run it locally
 
-Download or clone the repo and open `index.html` in a browser. You need an
-internet connection, because Tailwind loads from the web.
+The page loads `content.json`, so it needs a small web server. Opening
+`index.html` directly won't show the projects or blog.
 
 ```bash
 git clone https://github.com/Jitu31415/juhayer-mahatab.github.io.git
+cd juhayer-mahatab.github.io
+python -m http.server 8000
 ```
 
-## Making changes
+Then open <http://localhost:8000>.
 
-| To change | Edit |
-| --- | --- |
-| Text, projects, links | `index.html` |
-| Colours and layout | The Tailwind classes in `index.html` |
-| Animation and letter spacing | `styles.css` |
+## The admin page
 
-To add a project, copy one of the three cards in the Projects section of
-`index.html`, then change its title, description and link.
+Add `admin/` to the end of the site's address. There I can write blog posts, edit
+the text and projects, and keep private notes.
 
-The site is hosted on GitHub Pages. Changes pushed to `main` go live after a
-short wait.
+Anyone can open the sign-in form, but it only works with my GitHub access token.
+Nothing private is stored in this repo: notes are kept in a separate private repo.
+The token stays in the browser tab and is sent only to GitHub.
 
-## To do
+To set it up:
 
-- [ ] Add real links to the three projects (they are placeholders for now)
+1. Create a **private** repo called `portfolio-private`.
+2. Create a [fine-grained access token](https://github.com/settings/personal-access-tokens/new).
+   Under *Repository access*, choose *Only select repositories* and pick this repo
+   and `portfolio-private`. Under *Permissions*, set *Contents* to *Read and write*.
+   Give it an expiry date.
+3. Save the token in a password manager and sign in with it.
+
+If the token ever leaks, delete it in GitHub's settings and it stops working.
+
+Changes pushed to `main`, or published from the admin page, go live after a short
+wait.

@@ -1,95 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Juhayer Mahatab | Portfolio</title>
-
-    <!-- Tailwind CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Your custom CSS -->
+    <meta name="description" content="Juhayer Mahatab: river research from satellite images, groundwater simulations and Android apps.">
+    <meta property="og:title" content="Juhayer Mahatab">
+    <meta property="og:description" content="River research, groundwater simulations and Android apps.">
+    <meta property="og:image" content="https://jitu31415.github.io/juhayer-mahatab.github.io/assets/img/share.jpg">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
     <link rel="stylesheet" href="styles.css">
 </head>
-
-<body class="bg-gray-100 text-gray-900">
+<body>
 
     <!-- NAVBAR -->
-    <nav class="bg-white shadow-md py-4">
-        <div class="max-w-5xl mx-auto flex justify-between items-center px-4">
-            <h1 class="text-xl font-semibold">Juhayer Mahatab</h1>
-            <div class="space-x-6 text-lg">
-                <a href="#about" class="hover:text-blue-600">About</a>
-                <a href="#projects" class="hover:text-blue-600">Projects</a>
-                <a href="#contact" class="hover:text-blue-600">Contact</a>
-            </div>
-        </div>
-    </nav>
+    <header class="nav">
+        <a class="name" href="#top">Juhayer Mahatab</a>
+        <nav aria-label="Sections">
+            <a href="#about">About</a>
+            <a href="#research">Research</a>
+            <a href="#projects">Projects</a>
+            <a href="#blog">Blog</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <!-- HERO SECTION -->
-    <section class="max-w-5xl mx-auto px-4 py-20 text-center">
-        <h2 class="text-4xl font-bold mb-4">Welcome to My Portfolio</h2>
-        <p class="text-lg text-gray-700 max-w-2xl mx-auto">
-            
-            I'm a student passionate about physics, AI, water systems, and research.  
-            Here you’ll find my projects, papers, and things I’ve been building.
-        </p>
+    <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="wrap">
+            <h1>Juhayer Mahatab</h1>
+            <p id="intro">I'm a student passionate about physics, AI, water systems, and research.</p>
+        </div>
+        <figure>
+            <div class="compare" id="compare">
+                <img src="assets/img/jamuna-1988.webp" width="2300" height="840" alt="Satellite image of the Jamuna River in 1988, with many channels winding between white sandbars">
+                <img class="after" src="assets/img/jamuna-2024.webp" width="2300" height="840" alt="The same stretch in 2024, with the main channels in different places">
+                <span class="year left">1988</span>
+                <span class="year right">2024</span>
+                <i class="handle" aria-hidden="true"></i>
+                <input id="split" type="range" min="0" max="100" value="50" aria-label="Compare 1988 with 2024">
+            </div>
+            <figcaption class="wrap">The Jamuna River, Bangladesh, in the dry seasons of 1988 and 2024. Drag to compare. North is roughly to the left. Landsat imagery.</figcaption>
+        </figure>
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="bg-white py-20 shadow-inner">
-        <div class="max-w-5xl mx-auto px-4">
-            <h3 class="text-3xl font-semibold mb-6">About Me</h3>
-            <p class="text-gray-700 leading-relaxed text-lg">
-                Hello! I'm Juhayer Mahatab, a dedicated student with a keen interest in physics, artificial intelligence, water systems, and research. 
-                I enjoy exploring complex problems and developing innovative solutions through my projects and studies. 
-                This portfolio showcases some of my work and achievements in these fields. Feel free to explore and reach out if you'd like to connect!
-            </p>
+    <section id="about" class="wrap split">
+        <h2>About me</h2>
+        <div id="about-text"></div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" class="band">
+        <div class="wrap">
+            <div class="split">
+                <h2>Where will the river bank be?</h2>
+                <div>
+                    <p>Rivers in Bangladesh move, and people lose homes and farmland when they do. I trace river banks year by year from Landsat satellite images, on six stretches of river in Bangladesh and one in the USA, and test whether their movement can be forecast.</p>
+                    <p>So far, the exact position of a bank can't be predicted well enough to be useful, but a safe distance from it can. This is work in progress and has not been peer reviewed.</p>
+                </div>
+            </div>
+            <div class="videos">
+                <figure class="tall">
+                    <video controls playsinline preload="none" width="720" height="1562" poster="assets/video/one-river.jpg" src="assets/video/one-river.mp4" aria-label="Bank lines of the Jamuna River, year by year"></video>
+                    <figcaption><b>The Jamuna, year by year.</b> Red marks the left bank and blue the right.</figcaption>
+                </figure>
+                <figure>
+                    <video controls playsinline preload="none" width="1600" height="900" poster="assets/video/forecast-vs-outcome.jpg" src="assets/video/forecast-vs-outcome.mp4" aria-label="Safe-distance forecast compared with what the rivers did"></video>
+                    <figcaption><b>Forecast against outcome.</b> Green was predicted safe for ten years. Purple is land lost beyond the line, where the forecast missed.</figcaption>
+                </figure>
+                <figure>
+                    <video controls playsinline preload="none" width="1600" height="900" poster="assets/video/seven-rivers.jpg" src="assets/video/seven-rivers.mp4" aria-label="Bank lines of all seven river stretches"></video>
+                    <figcaption><b>All seven stretches on one timeline.</b> Each has its own scale.</figcaption>
+                </figure>
+            </div>
         </div>
+    </section>
+
+    <section id="groundwater" class="wrap">
+        <div class="split">
+            <h2>Groundwater as a random walk</h2>
+            <div>
+                <p>Water in soil takes a crooked path between grains. I modelled it as thousands of particles stepping at random between lattice points, then added the things that shape real flow one at a time: a current, gravity, and blocked points for solid grains.</p>
+                <p>Written in Python, first with plain loops and then with NumPy.</p>
+            </div>
+        </div>
+        <div class="figures" id="figures"></div>
+        <details>
+            <summary>More figures from the notebooks</summary>
+            <div class="figures" id="more-figures"></div>
+        </details>
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects" class="max-w-5xl mx-auto px-4 py-20">
-        <h3 class="text-3xl font-semibold mb-10">Projects</h3>
-
-        <div class="grid md:grid-cols-3 gap-8">
-
-            <!-- Project Card -->
-            <div class="bg-white p-5 rounded-xl shadow-md hover:shadow-lg transition">
-                <h4 class="text-xl font-semibold mb-2">Simulating Climate Change in Python</h4>
-                <p class="text-gray-600 mb-3">A simple simulation of Earths climate to better understand the Physics of climate change</p>
-                <a href="#" class="text-blue-600 hover:underline">View on GitHub →</a>
-            </div>
-
-            <div class="bg-white p-5 rounded-xl shadow-md hover:shadow-lg transition">
-                <h4 class="text-xl font-semibold mb-2">Simulating beer lamberts formula using Monte Carlo Method</h4>
-                <p class="text-gray-600 mb-3">Just a simple project to find the beer lambert formula using monte carlo Method</p>
-                <a href="#" class="text-blue-600 hover:underline">View on GitHub →</a>
-            </div>
-
-            <div class="bg-white p-5 rounded-xl shadow-md hover:shadow-lg transition">
-                <h4 class="text-xl font-semibold mb-2">Space Shooting</h4>
-                <p class="text-gray-600 mb-3">A simple space shooter game made with Python because I was bored</p>
-                <a href="#" class="text-blue-600 hover:underline">View on GitHub →</a>
-            </div>
-
+    <section id="projects" class="band">
+        <div class="wrap">
+            <h2>Projects</h2>
+            <ul class="projects" id="project-list"></ul>
+            <noscript><p>See my projects at <a href="https://github.com/Jitu31415">github.com/Jitu31415</a>.</p></noscript>
         </div>
     </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="wrap split">
+        <h2>Blog</h2>
+        <div id="posts"><p>Posts will appear here.</p></div>
+    </section>
+
+    </main>
 
     <!-- CONTACT -->
-    <section id="contact" class="bg-white py-20 shadow-inner">
-        <div class="max-w-5xl mx-auto px-4">
-            <h3 class="text-3xl font-semibold mb-6">Contact</h3>
-            <p class="text-gray-700 text-lg">
-                Email: <span class="font-semibold">rishijitu546@gmail.com</span><br>
-                GitHub: <a href="https://github.com/Jitu31415" class="text-blue-600 hover:underline">github.com/Jitu31415</a>
-            </p>
+    <footer id="contact">
+        <div class="wrap">
+            <h2>Contact</h2>
+            <p class="links"><a id="email" href="mailto:rishijitu546@gmail.com">rishijitu546@gmail.com</a><a href="https://github.com/Jitu31415">github.com/Jitu31415</a></p>
+            <p class="small">© <span id="year">2026</span> Juhayer Mahatab. All rights reserved.</p>
         </div>
-    </section>
-
-    <footer class="text-center py-6 text-gray-600">
-        © 2025 Juhayer Mahatab. All rights reserved.
     </footer>
 
+    <script src="site.js"></script>
 </body>
 </html>

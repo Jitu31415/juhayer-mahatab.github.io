@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <!-- This page handles a GitHub token: only its own script may run, and it may only talk to GitHub. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
+    <title>Admin</title>
+    <link rel="icon" href="../icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header>
+        <b>Admin</b>
+        <a href="../">View site</a>
+        <button id="sign-out" class="plain" hidden>Sign out</button>
+    </header>
+
+    <main>
+        <form id="sign-in" autocomplete="on">
+            <h1>Sign in</h1>
+            <p>Only the owner of this site can sign in, with a GitHub access token.</p>
+            <input type="text" name="username" value="Jitu31415" autocomplete="username" hidden>
+            <label for="token">GitHub access token</label>
+            <input id="token" name="token" type="password" autocomplete="current-password" spellcheck="false" required>
+            <button>Sign in</button>
+            <p class="hint">The token stays in this browser tab and is forgotten when you close it or sign out. It is sent only to GitHub.</p>
+        </form>
+
+        <div id="panel" hidden>
+            <nav aria-label="Admin sections">
+                <button data-tab="notes" aria-pressed="true">Private notes</button>
+                <button data-tab="blog" aria-pressed="false">Blog</button>
+                <button data-tab="site" aria-pressed="false">Edit site</button>
+            </nav>
+
+            <section id="tab-notes">
+                <h1>Private notes</h1>
+                <p id="notes-help">Kept in your private GitHub repo. Visitors to the site can't see them.</p>
+                <div id="notes-setup" hidden>
+                    <p id="notes-problem"></p>
+                    <p>To set it up, <a href="https://github.com/new?name=portfolio-private&visibility=private" target="_blank" rel="noopener">create a private repo called portfolio-private</a>, give your token access to it, then try again.</p>
+                    <button id="notes-retry">Try again</button>
+                </div>
+                <div id="notes-body" hidden>
+                    <div id="notes"></div>
+                    <div class="bar"><button id="add-note" class="plain">Add a note</button><button id="save-notes">Save notes</button></div>
+                </div>
+            </section>
+
+            <section id="tab-blog" hidden>
+                <h1>Blog</h1>
+                <p>Published posts are public, newest first. Keep unfinished drafts in Private notes.</p>
+                <p class="hint">Leave an empty line between paragraphs. Web addresses become links.</p>
+                <div id="posts"></div>
+                <div class="bar"><button id="add-post" class="plain">Write a post</button><button class="publish">Publish changes</button></div>
+            </section>
+
+            <section id="tab-site" hidden>
+                <h1>Edit site</h1>
+                <p>Everything here is public. Changes appear on the site about a minute after you publish.</p>
+                <label for="f-intro">Introduction</label><textarea id="f-intro" rows="3"></textarea>
+                <label for="f-about">About me (leave an empty line between paragraphs)</label><textarea id="f-about" rows="8"></textarea>
+                <label for="f-email">Email</label><input id="f-email" type="email">
+                <h2>Projects</h2>
+                <div id="projects"></div>
+                <div class="bar"><button id="add-project" class="plain">Add a project</button><button id="find-repos" class="plain">Add my missing repos</button><button class="publish">Publish changes</button></div>
+            </section>
+        </div>
+        <p id="status" role="status"></p>
+    </main>
+    <script src="admin.js"></script>
+</body>
+</html>
